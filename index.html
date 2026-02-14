@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>Happy Birthday Babay 💖</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.5rem;
+  }
+
+  .cake-bg {
+    width: 280px;
+  }
+
+  .slideshow img {
+    width: 95%;
+  }
+
+  .music-player {
+    width: 95%;
+  }
+}
+
+.heart {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  background: #ff2f92;
+  transform: rotate(45deg);
+  pointer-events: none;
+  z-index: 9999;
+  animation: floatUp 1.2s ease-out forwards;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: #ff2f92;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart::before {
+  top: -7px;
+  left: 0;
+}
+
+.heart::after {
+  left: -7px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(45deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) rotate(45deg) scale(1.6);
+  }
+}
+
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 10px;
+  height: 14px;
+  background-color: red;
+  opacity: 0.8;
+  animation: fall linear infinite;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      scroll-behavior: smooth;
+      background: #ffd6e8;
+      overflow-x: hidden;
+    }
+
+    /* ---------- FIRST PAGE ---------- */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(#ffc1dc, #ffd6e8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3.5rem;
+      color: #ff2f92;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    .start-btn {
+      padding: 14px 30px;
+      font-size: 1rem;
+      background: #ff2f92;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .start-btn:hover {
+      background: #e6006f;
+      transform: scale(1.05);
+    }
+
+    .cake-bg {
+      position: absolute;
+      bottom: 0;
+      width: 400px;
+      opacity: 0.9;
+    }
+
+    /* ---------- MAIN CONTENT ---------- */
+    .content {
+      background: #ffeaf3;
+      padding: 60px 40px;
+    }
+
+    /* ---------- GALLERY ---------- */
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: #ff2f92;
+    }
+
+    .gallery-controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .gallery-controls button {
+      padding: 8px 18px;
+      margin: 0 8px;
+      border-radius: 20px;
+      border: none;
+      background: #ff2f92;
+      color: white;
+      cursor: pointer;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .photo {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .photo:hover img {
+      transform: scale(1.1);
+      filter: blur(2px);
+    }
+
+    .note {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: rgba(0,0,0,0.5);
+      color: white;
+      opacity: 0;
+      transition: 0.4s;
+      padding: 15px;
+    }
+
+    .photo:hover .note {
+      opacity: 1;
+    }
+#slideshowSection {
+  display: none;
+}
+
+/* Enable swipe ONLY on touch devices */
+@media (pointer: coarse) {
+  #slideshowSection {
+    touch-action: pan-y;
+  }
+}
+
+
+    /* ---------- SLIDESHOW ---------- */
+.slideshow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.slideshow img {
+  width: 260px;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.arrow {
+  background: #ff2f92;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  padding: 10px 14px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+    /* ---------- MUSIC PLAYER ---------- */
+    .music-player {
+      margin-top: 80px;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .music-player h3 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .song {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .song button {
+      border: none;
+      background: #ff2f92;
+      color: white;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Background music -->
+<audio id="bgMusic" loop>
+  <source src="music/never_fall_in_love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ---------- FIRST PAGE ---------- -->
+<section class="hero">
+  <h1>Happy Birthday Babay 🎉</h1>
+  <p>Let’s celebrate this special day together 💕</p>
+  <button class="start-btn" onclick="startCelebration()">Start the Celebration 🎈</button>
+
+  <img src="images/cake.png" class="cake-bg" alt="Cake">
+</section>
+
+<!-- ---------- MAIN CONTENT ---------- -->
+<section class="content">
+
+  <!-- GALLERY -->
+  <h2 class="section-title">📸 Memory Gallery</h2>
+
+  <div class="gallery-controls">
+    <button onclick="showGrid()">Grid View</button>
+    <button onclick="showSlideshow()">Slideshow</button>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <!-- 6 Photos -->
+    <div class="photo">
+      <img src="images/img1.jpg">
+      <div class="note">Our first pic together💖</div>
+    </div>
+    <div class="photo">
+      <img src="images/img2.jpg">
+      <div class="note">First mandi day💕</div>
+    </div>
+    <div class="photo">
+      <img src="images/img3.jpg">
+      <div class="note">First kochi trip ✨</div>
+    </div>
+    <div class="photo">
+      <img src="images/img4.jpg">
+      <div class="note">Second kochi trip 🤣</div>
+    </div>
+    <div class="photo">
+      <img src="images/img5.jpg">
+      <div class="note">Ponmudi day 💫</div>
+    </div>
+    <div class="photo">
+      <img src="images/img6.jpg">
+      <div class="note">Veendum ponmudi 🤣💗</div>
+    </div>
+  </div>
+
+<!-- SLIDESHOW SECTION -->
+<div id="slideshowSection" class="slideshow" style="display:none;">
+  <button class="arrow left" onclick="prevSlide()">❮</button>
+  <img id="slideImg" alt="Slideshow photo">
+  <button class="arrow right" onclick="nextSlide()">❯</button>
+</div>
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player">
+    <h3>🎵 Birthday Playlist</h3>
+
+    <div class="song">
+      <span>Happy Birthday</span>
+      <button onclick="playSong('music/happy_birthday.mp3', this)">▶</button>
+
+    </div>
+
+    <div class="song">
+      <span>Celebration Time</span>
+      <button onclick="playSong('music/celebration_time.mp3', this)">▶</button>
+    </div>
+
+    <div class="song">
+      <span>Party Anthem</span>
+      <button onclick="playSong('music/party_anthem.mp3', this)">▶</button>
+    </div>
+  </div>
+<div style="text-align:center; margin-top:80px;">
+  <button class="start-btn" onclick="openLoveLetter()">
+    For you ❤️
+  </button>
+</div>
+
+</section>
+
+<script>
+  const bgMusic = document.getElementById("bgMusic");
+  const slideshow = document.getElementById("slideshowSection");
+  const gallery = document.getElementById("gallery");
+  const slideImg = document.getElementById("slideImg");
+  const totalSlides = 25;
+// Preload slideshow images (mobile smoothness)
+const preloadedImages = [];
+
+for (let i = 1; i <= totalSlides; i++) {
+  const img = new Image();
+  img.src = `images/slideshow/${i}.jpg`;
+  preloadedImages.push(img);
+}
+
+
+  let slideIndex = 1;
+  let currentSong = new Audio();
+
+  function startCelebration() {
+    bgMusic.play();
+    document.querySelector(".hero").scrollIntoView({ behavior: "smooth" });
+  }
+
+function showSlideshow() {
+  gallery.style.display = "none";
+  slideshow.style.display = "flex";
+  slideImg.src = `images/slideshow/${slideIndex}.jpg`;
+}
+
+  function showGrid() {
+    slideshow.style.display = "none";
+    gallery.style.display = "grid";
+  }
+
+function nextSlide() {
+  slideIndex++;
+  if (slideIndex > totalSlides) slideIndex = 1;
+  slideImg.src = `images/slideshow/${slideIndex}.jpg`;
+}
+
+function prevSlide() {
+  slideIndex--;
+  if (slideIndex < 1) slideIndex = totalSlides;
+  slideImg.src = `images/slideshow/${slideIndex}.jpg`;
+}
+function playSong(src, btn) {
+  if (currentSong.src.includes(src) && !currentSong.paused) {
+    currentSong.pause();
+    btn.textContent = "▶";
+    bgMusic.play();
+    return;
+  }
+
+  bgMusic.pause();
+  currentSong.pause();
+
+  currentSong = new Audio(src);
+  currentSong.play();
+  btn.textContent = "⏸";
+
+  currentSong.onended = () => {
+    btn.textContent = "▶";
+    bgMusic.play();
+  };
+}
+
+function createHeart(x, y) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = x + "px";
+  heart.style.top = y + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 1200);
+}
+
+/* Desktop */
+document.addEventListener("mousemove", (e) => {
+  createHeart(e.clientX, e.clientY);
+});
+
+/* Mobile */
+document.addEventListener("touchmove", (e) => {
+  const touch = e.touches[0];
+  createHeart(touch.clientX, touch.clientY);
+});
+function createConfetti() {
+  const confetti = document.createElement("div");
+  confetti.classList.add("confetti");
+
+  const colors = ["#ff2f92", "#ffc1dc", "#ff80bf", "#ffd6e8", "#ffffff"];
+  confetti.style.backgroundColor =
+    colors[Math.floor(Math.random() * colors.length)];
+
+  confetti.style.left = Math.random() * window.innerWidth + "px";
+  confetti.style.animationDuration = Math.random() * 3 + 2 + "s";
+  confetti.style.width = Math.random() * 8 + 6 + "px";
+  confetti.style.height = Math.random() * 12 + 8 + "px";
+
+  document.body.appendChild(confetti);
+
+  setTimeout(() => {
+    confetti.remove();
+  }, 5000);
+}
+
+/* Confetti only on first page */
+setInterval(() => {
+  if (window.scrollY < window.innerHeight) {
+    createConfetti();
+  }
+}, 200);
+
+
+  let startX = 0;
+  let endX = 0;
+
+  slideshow.addEventListener("touchstart", (e) => {
+    startX = e.touches[0].clientX;
+  });
+
+  slideshow.addEventListener("touchend", (e) => {
+    endX = e.changedTouches[0].clientX;
+    handleSwipe();
+  });
+
+  function handleSwipe() {
+    const diff = startX - endX;
+
+    if (Math.abs(diff) > 50) {
+      if (diff > 0) {
+        nextSlide();   // swipe left
+      } else {
+        prevSlide();   // swipe right
+      }
+    }
+  }
+function openLoveLetter() {
+  window.location.href = "love.html";
+}
+
+</script>
+
+
+</body>
+</html>
